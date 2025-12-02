@@ -1,0 +1,57 @@
+<ion-header translucent>
+  <ion-toolbar>
+    <ion-title>Inicio de Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding login-content">
+
+  <div class="login-card">
+    <h2 class="title">Inicia sesión</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <!-- CORREO -->
+      <ion-item class="form-item">
+        <ion-label position="floating">Correo electrónico</ion-label>
+        <ion-input type="email" formControlName="email"></ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="(f['email'].invalid && (f['email'].touched || submitted))">
+        <p class="error-text" *ngIf="f['email'].errors?.['required']">
+          El correo es obligatorio.
+        </p>
+        <p class="error-text" *ngIf="f['email'].errors?.['email']">
+          Formato de correo inválido.
+        </p>
+      </ion-text>
+
+      <!-- PASSWORD -->
+      <ion-item class="form-item">
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input type="password" formControlName="password"></ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="(f['password'].invalid && (f['password'].touched || submitted))">
+        <p class="error-text" *ngIf="f['password'].errors?.['required']">
+          La contraseña es obligatoria.
+        </p>
+        <p class="error-text" *ngIf="f['password'].errors?.['minlength']">
+          La contraseña debe tener al menos 6 caracteres.
+        </p>
+      </ion-text>
+
+      <!-- BOTÓN -->
+      <ion-button
+        type="submit"
+        expand="block"
+        class="ion-margin-top"
+        [disabled]="loginForm.invalid">
+        Registrar
+      </ion-button>
+
+    </form>
+
+  </div>
+
+</ion-content>

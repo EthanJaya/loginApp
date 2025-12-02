@@ -1,0 +1,29 @@
+.login-content {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  margin-top: 30px;
+  border-radius: 12px;
+  background: #4f2e84;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.form-item {
+  margin-top: 12px;
+}
+
+.error-text {
+  margin-left: 12px;
+  font-size: 0.85rem;
+}
